@@ -1,0 +1,63 @@
+@use './../global/_variables' as v;
+@use './../global/_mixins' as m;
+
+.users-table {
+    width: 100%;
+    border-collapse: collapse;
+    border: 1px solid v.$color-dim-gray;
+    background-color: v.$color-white;
+
+    &__head {
+        background-color: v.$color-dim-gray;
+        color: v.$color-white;
+
+        @include m.vp-767 {
+            display: none;
+        }
+    }
+
+    &__row {
+        width: 100%;
+        display: table-row;
+        text-align: left;
+
+        @include m.vp-767 {
+            display: flex;
+            flex-direction: column;
+        }
+
+        & > .users-table__cell:first-child,
+        & > .users-table__cell:last-child {
+            width: 1%;
+            white-space: nowrap;
+
+            @include m.vp-767 {
+                width: auto;
+            }
+        }
+
+        &:last-child>.users-table__cell--action {
+
+            @include m.vp-767 {
+                border-bottom: 2px solid v.$color-white-smoke;
+            }
+        }
+    }
+
+    &__th-cell {
+        padding: 5px 10px;
+        border: 2px solid v.$color-suva-grey;
+    }
+
+    &__cell {
+        padding: 5px 10px;
+        border: 2px solid v.$color-white-smoke;
+
+        &--action {
+
+            @include m.vp-767 {
+                border-bottom: 2px solid v.$color-suva-grey;
+            }
+        }
+    }
+}

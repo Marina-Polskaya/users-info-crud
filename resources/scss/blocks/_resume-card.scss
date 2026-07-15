@@ -1,0 +1,17 @@
+@use './../global/_mixins' as m;
+
+.resume-card {
+    width: 440px;
+
+    @include m.vp-1023 {
+        width: 360px
+    }
+
+    @include m.vp-767 {
+        width: 261px
+    }
+
+    &__head-cell {
+        text-align: left;
+    }
+}

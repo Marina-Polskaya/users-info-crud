@@ -1,0 +1,67 @@
+@use './../global/_variables.scss' as v;
+@use './../global/_mixins.scss' as m;
+
+.btn {
+    display: block;
+    padding: 11px 17px;
+    border: 1px solid v.$color-blue;
+    border-radius: 7px;
+    background-color: v.$color-blue;
+    color: v.$color-white;
+    font-weight: 600;
+    cursor: pointer;
+    line-height: 20px;
+    text-align: center;
+    text-wrap: wrap;
+    word-break: normal;
+    height: auto;
+
+    &:hover, 
+    &:focus-visible {
+        background-color: v.$color-blue-ryb;
+        border-color: v.$color-blue-ryb;
+        outline: none;
+    }
+
+    @include m.vp-767 {
+        font-size: 14px;
+    }
+
+    &--large {
+        width: 400px;
+
+        @include m.vp-1023 {
+            width: 320px;
+        }
+    
+        @include m.vp-767 {
+            width: 221px;
+        }
+    }
+
+    &--secondary {
+        background-color: v.$color-dim-gray;
+        border-color: v.$color-dim-gray;
+
+        &:hover,
+        &:focus-visible {
+            background-color: v.$color-suva-grey;
+            border-color: v.$color-suva-grey;
+        }
+    }
+
+    &--table {
+        max-width: 130px;
+        padding: 9px;
+        font-size: 14px;
+        line-height: 20px;
+        background-color: v.$color-dim-gray;
+        border-color: v.$color-dim-gray;
+
+        &:hover,
+        &:focus-visible {
+            background-color: v.$color-suva-grey;
+            border-color: v.$color-suva-grey;
+        }
+    }
+}

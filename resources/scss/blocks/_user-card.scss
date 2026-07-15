@@ -1,0 +1,35 @@
+@use './../global/_variables' as v;
+@use './../global/_mixins' as m;
+
+.user-card {
+    width: 440px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 26px;
+    justify-content: center;
+    background-color: v.$color-white;
+    border-radius: 15px;
+
+    @include m.vp-1023 {
+        width: 360px
+    }
+
+    @include m.vp-767 {
+        width: 261px
+    }
+
+    &__content {
+        display: flex;
+        flex-direction: column;
+        gap: 5px;
+    }
+
+    &__error {
+        min-height: 20px;
+        height: auto;
+        color: v.$color-red;
+        line-height: 20px;
+        font-size: 14px;
+    }
+}
