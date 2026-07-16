@@ -38,6 +38,15 @@ export class Route {
                 }
 
                 break;
+            case 'users.delete.index':
+                var userApi = new UserApi();
+                var response = await userApi.deleteUserById(this.userId);
+
+                if (response == 'success') {
+                    window.location.replace('/users');
+                }
+
+                break;
         }
     };
 }

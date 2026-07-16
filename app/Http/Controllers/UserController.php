@@ -5,7 +5,6 @@ namespace App\Http\Controllers;
 use App\Http\Requests\UserStoreRequest;
 use App\Models\User;
 use Illuminate\Http\JsonResponse;
-use Illuminate\View\View;
 
 class UserController extends Controller
 {
@@ -39,6 +38,17 @@ class UserController extends Controller
             'status' => 'success',
             'message' => 'User data has been successfully received',
             'user' => $user
+        ], status: 200);
+    }
+
+    public function delete(string $id): JsonResponse
+    {
+        $user = User::findOrFail(id: $id);
+        $user->delete();
+
+        return response()->json(data: [
+            'status' => 'success',
+            'message' => 'User has been deleted successfully'
         ], status: 200);
     }
 }

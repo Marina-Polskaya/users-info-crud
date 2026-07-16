@@ -34,4 +34,16 @@ export class UserApi {
 
         return result.user || [];
     };
+
+    deleteUserById = async (id) => {
+        const response = await fetch(route('api.users.delete', {
+            id: id
+        }),
+            {
+                method: 'DELETE'
+            });
+        const result = await response.json();
+
+        return result.status;
+    }
 }
