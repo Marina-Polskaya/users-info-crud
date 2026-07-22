@@ -162,6 +162,7 @@ npm run dev
   "surname": "Иванов",
   "email": "ivan1@mail.com"
 }
+```
 
 ```json
 {
