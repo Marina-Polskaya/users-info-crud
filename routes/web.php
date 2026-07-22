@@ -16,3 +16,5 @@ Route::get(uri: '/users/{id}', action: [App\Http\Controllers\UserPageController:
 Route::get(uri: '/resume/{id}', action: [App\Http\Controllers\PdfGeneratorController::class, 'index'])->name(name: 'users.resume.index');
 
 Route::get(uri: '/users/delete/{id}', action: [App\Http\Controllers\UserPageController::class, 'showDeleteUserPage'])->name(name: 'users.delete.index');
+
+Route::get(uri: '/users/edit/{id}', action: [App\Http\Controllers\UserPageController::class, 'showEditUserPage'])->name(name: 'users.edit.index');

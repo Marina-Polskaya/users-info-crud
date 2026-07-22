@@ -38,6 +38,7 @@
                             </div>
                             <a class="btn btn--large user-card__btn" href="{{ route(name: 'users.resume.index', parameters: $id) }}">Загрузить pdf</a>
                             <div class="user-card__group">
+                                <a class="btn btn--small" href="{{ route(name: 'users.edit.index', parameters: $id) }}">Редактировать</a>
                                 <a class="btn btn--small btn--color-red" href="{{ route(name: 'users.delete.index', parameters: $id) }}">Удалить</a>
                             </div>
                             <a class="btn btn--large btn--secondary" href="{{ route(name: 'users.index') }}">Вернуться к списку</a>

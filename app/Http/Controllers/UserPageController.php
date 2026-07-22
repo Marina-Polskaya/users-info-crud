@@ -34,4 +34,11 @@ class UserPageController extends Controller
 
         return view(view: 'delete-user', data: ['id' => $id]);
     }
+
+    public function showEditUserPage(string $id): View
+    {
+        User::findOrFail(id: $id);
+
+        return view(view: 'edit-user', data: ['id' => $id]);
+    }
 }

@@ -51,4 +51,16 @@ class UserController extends Controller
             'message' => 'User has been deleted successfully'
         ], status: 200);
     }
+
+    public function update(string $id, UserStoreRequest $request): JsonResponse
+    {
+        $user = User::findOrFail(id: $id);
+        $user->update(attributes: $request->validated());
+        
+        return response()->json(data: [
+            'status' => 'success',
+            'message' => 'User has been successfully updated',
+            'user' => $user
+        ], status: 200);
+    }
 }

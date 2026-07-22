@@ -1,5 +1,6 @@
 import { UserApi } from "./UserApi.js";
 import { UserCreateForm } from './UserCreateForm.js';
+import { UserUpdateForm } from './UserUpdateForm.js';
 import { UsersTableRenderer } from "./UsersTableRenderer.js";
 import { Message } from './Message.js';
 import { UserCard } from './UserCard.js';
@@ -44,6 +45,18 @@ export class Route {
 
                 if (response == 'success') {
                     window.location.replace('/users');
+                }
+
+                break;
+            case 'users.edit.index':
+                var userApi = new UserApi();
+                var user = await userApi.getUserById(this.userId);
+
+                if (user && user.length !== 0) {
+                    const userCard = new UserCard();
+                    userCard.fillFieldsForEdit(user.name, user.surname, user.email);
+                    const userUpdateForm = new UserUpdateForm('user-card', this.userId);
+                    userUpdateForm.init();
                 }
 
                 break;

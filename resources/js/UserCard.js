@@ -16,4 +16,10 @@ export class UserCard {
         this.fields.regDate.value = moment(regDate).format('DD.MM.YYYY HH:mm:ss');
         this.fields.updDate.value = moment(updDate).format('DD.MM.YYYY HH:mm:ss');
     };
+
+    fillFieldsForEdit = (name, surname, email) => {
+        this.fields.name.value = name;
+        this.fields.surname.value = surname;
+        this.fields.email.value = email;
+    };
 }
