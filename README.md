@@ -82,6 +82,8 @@ npm run dev
 
 1. GET /api/users
 
+Ответ
+
 ```json
 {
   "status": "success",
@@ -135,6 +137,8 @@ npm run dev
 
 3. GET /api/users/29
 
+Ответ
+
 ```json
 {
     "status": "success",
@@ -163,6 +167,8 @@ npm run dev
 }
 ```
 
+Ответ
+
 ```json
 {
     "status": "success",
@@ -180,6 +186,8 @@ npm run dev
 200 OK
 
 5. DELETE /api/users/delete/29
+
+Ответ
 
 ```json
 {
